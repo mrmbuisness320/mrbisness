@@ -46,6 +46,10 @@
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     chart: '<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
     ext: '<path d="M7 17 17 7M8 7h9v9"/>',
+    bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+    flag: '<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',
+    share: '<path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    chat2: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
@@ -66,6 +70,13 @@
     var five = starSvg + starSvg + starSvg + starSvg + starSvg;
     return '<span class="stars ' + (cls || "") + '" role="img" aria-label="' + v + ' out of 5"><span class="base">' + five +
       '</span><span class="fill" style="width:' + pct + '%">' + five + "</span></span>";
+  }
+  var vtickN = 0;
+  function vtick() {
+    var id = "vt" + (++vtickN);
+    return '<span class="vtick" title="Verified developer" aria-label="Verified"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10d9a0"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>' +
+      '<path fill="url(#' + id + ')" d="M12 1.6l2.7 1.9 3.3-.1 1 3.1 2.7 2-1 3.1 1 3.1-2.7 2-1 3.1-3.3-.1L12 22.4l-2.7-1.9-3.3.1-1-3.1-2.7-2 1-3.1-1-3.1 2.7-2 1-3.1 3.3.1z"/>' +
+      '<path d="m8 12.3 2.8 2.8L16.4 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   }
   var logoN = 0;
   var logo = function () {
@@ -113,6 +124,7 @@
     { t: "App & Web Development", i: "code", g: [["Portfolio", "portfolio-dev.html"], ["Contact", "development.html"]] },
     { t: "Free Apps", h: "apps.html", i: "download" },
     { t: "Feedback", h: "feedback.html", i: "chat" },
+    { t: "Report a problem", h: "report.html", i: "flag" },
     { t: "About", h: "about.html", i: "info" }
   ];
 
@@ -133,19 +145,20 @@
 
     var header =
       '<header class="header"><a class="brand" href="index.html" aria-label="MRM home">' + logo() +
-      '<span><b>MRM</b><small>App · Web · Video</small></span></a>' +
+      '<span><b>MRM' + vtick() + '</b><small>App · Web · Video</small></span></a>' +
       '<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></header>';
     var defs = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="sideClip" clipPathUnits="objectBoundingBox"><path d="' + SIDE_PATH + '"/></clipPath></defs></svg>';
     var side =
       '<div class="side-scrim" id="scrim"></div>' +
       '<aside class="side" id="drawer" aria-label="Main menu"><svg class="side-edge" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sideStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#c4b5fd" stop-opacity=".22"/><stop offset="1" stop-color="#d946ef" stop-opacity=".65"/></linearGradient></defs><path d="' + SIDE_PATH + '"/></svg>' +
       '<div class="side-in">' +
-      '<div class="side-head stag" style="--i:0"><a class="brand" href="index.html">' + logo() + '<span><b>MRM</b></span></a><button class="side-close" id="sideClose" type="button" aria-label="Close menu">' + ico("close") + "</button></div>" +
+      '<div class="side-head stag" style="--i:0"><a class="brand" href="index.html">' + logo() + '<span><b>MRM' + vtick() + '</b></span></a><button class="side-close" id="sideClose" type="button" aria-label="Close menu">' + ico("close") + "</button></div>" +
       '<div class="side-profile stag" style="--i:1"><img class="side-avatar" src="assets/me.webp" alt="" loading="lazy"><div><b>MRM<span class="pill-tag">PRO</span></b><small>App · Website · Video</small></div></div>' +
       '<nav class="nav-list">' + navHtml + "</nav>" +
       '<div class="side-card stag" style="--i:' + (n + 1) + '"><small>FREE APPS</small><p>Download my Android apps for free.</p><a class="btn btn-blue" href="apps.html">Browse apps</a></div>' +
       '<div class="side-foot stag" style="--i:' + (n + 2) + '"><a class="nav-item" id="authLink" href="login.html"><span class="nav-ic">' + ico("user") + '</span><span id="authText">Login / Sign up</span></a>' +
-      '<button class="nav-item" id="installBtn" type="button" hidden><span class="nav-ic">' + ico("download") + "</span>Install App</button></div>" +
+      '<button class="nav-item" id="installBtn" type="button"><span class="nav-ic">' + ico("download") + "</span>Install App</button>" +
+      '<button class="nav-item" id="shareBtn" type="button"><span class="nav-ic">' + ico("share") + "</span>Share this site</button></div>" +
       '<div class="side-legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>' +
       "</div></aside>";
     document.body.insertAdjacentHTML("afterbegin", defs + header + side);
@@ -203,23 +216,57 @@
   }
 
   /* ---------- install as app (PWA) ---------- */
+  var deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; });
   function initInstall() {
     var btn = $("#installBtn");
     if (!btn) return;
-    var deferred = null;
     var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (standalone) return;
-    if (ios) btn.hidden = false;
-    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
-    window.addEventListener("appinstalled", function () { btn.hidden = true; deferred = null; });
+    if (standalone) { btn.hidden = true; return; }
+    window.addEventListener("appinstalled", function () { btn.hidden = true; deferredInstall = null; });
     btn.addEventListener("click", function () {
-      if (deferred) {
-        deferred.prompt();
-        deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        deferredInstall.userChoice.then(function () { deferredInstall = null; });
       } else if (ios) {
         alert('To install: tap the Share button in Safari, then choose "Add to Home Screen".');
+      } else if (!/^https:$/.test(location.protocol) && location.hostname !== "localhost") {
+        alert("Installing works only on the secure (https) website address.");
+      } else {
+        alert('To install on Android: open the Chrome menu (the three dots at the top right), then tap "Install app" or "Add to Home screen". If you do not see it, the app may already be installed. Look for the MRM icon on your phone.');
       }
+    });
+    var sh = $("#shareBtn");
+    if (sh) sh.addEventListener("click", function () {
+      var data = { title: "MRM — Apps, Websites & Video Editing", text: "Check out MRM: free Android apps, websites and video edits.", url: location.origin + location.pathname.replace(/[^/]*$/, "") };
+      if (navigator.share) navigator.share(data).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { alert("Link copied: " + data.url); });
+      else prompt("Copy this link:", data.url);
+    });
+  }
+
+  /* ---------- floating extras: scroll progress + WhatsApp ---------- */
+  function initExtras() {
+    var page = document.body.dataset.page;
+    var bar = document.createElement("div"); bar.className = "scroll-prog"; bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var tick = false;
+    window.addEventListener("scroll", function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        var h = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")"; tick = false;
+      });
+    }, { passive: true });
+    if (["admin", "login", "verified", "reset"].indexOf(page) > -1) return;
+    getSettings().then(function (st) {
+      var raw = String(st[page === "dev" ? "dev_whatsapp" : "edit_whatsapp"] || st.edit_whatsapp || "").replace(/[^\d]/g, "");
+      if (!raw) return;
+      var a = document.createElement("a");
+      a.className = "wa-fab"; a.href = "https://wa.me/" + raw + "?text=" + encodeURIComponent("Hi MRM, I found you on your website."); a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", "Chat on WhatsApp"); a.innerHTML = ico("chat2") + "<span>Chat</span>";
+      document.body.appendChild(a);
     });
   }
 
@@ -307,10 +354,34 @@
       .to(".fi.R", { xPercent: 25, duration: 1.2, ease: "none" }, 1.3);
   }
 
+  /* ---------- download warning (apps are not on Play Store) ---------- */
+  function warnFirst(go) {
+    var o = document.createElement("div");
+    o.className = "dl-warn"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    o.innerHTML = '<div class="dl-back"></div><div class="dl-box"><div class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg></div>' +
+      "<h2>Before you download</h2>" +
+      "<p>This app is <b>not published on Google Play</b>. It is shared directly from this website.</p>" +
+      "<p>When you install it, your phone may show a warning such as <i>\u201charmful app\u201d</i> or <i>\u201cunknown source\u201d</i>. This is normal for apps outside the Play Store. You may need to allow installs from your browser or files app in Settings.</p>" +
+      "<p>Only continue if you trust MRM.</p>" +
+      '<label class="dl-ok"><input type="checkbox" id="dlAgree"> <span>I understand and want to continue</span></label>' +
+      '<div class="dl-act"><button type="button" class="btn btn-primary" id="dlGo" disabled>I understand, download</button><button type="button" class="linkbtn" id="dlNo">Cancel</button></div></div>';
+    document.body.appendChild(o);
+    document.body.classList.add("pw-lock");
+    var chk = o.querySelector("#dlAgree"), go1 = o.querySelector("#dlGo");
+    function close() { document.removeEventListener("keydown", key); o.remove(); document.body.classList.remove("pw-lock"); }
+    function key(e) { if (e.key === "Escape") close(); }
+    document.addEventListener("keydown", key);
+    chk.addEventListener("change", function () { go1.disabled = !chk.checked; });
+    o.querySelector("#dlNo").addEventListener("click", close);
+    o.querySelector(".dl-back").addEventListener("click", close);
+    go1.addEventListener("click", function () { if (!chk.checked) return; close(); go(); });
+    chk.focus();
+  }
+
   /* ---------- apps page: cards, downloads, ratings ---------- */
   function initApps() {
     var grid = $("#appsGrid"), search = $("#appSearch");
-    var all = [], stats = {}, loggedIn = false, uid = null;
+    var all = [], stats = {}, dls = {}, loggedIn = false, uid = null, sortBy = "new";
 
     function card(a) {
       var icon = safeUrl(a.icon_url), st = stats[a.id];
@@ -318,20 +389,43 @@
       var action;
       if (!a.downloadable) action = '<span class="hint">Download coming soon</span>';
       else if (loggedIn) action = '<button class="btn btn-blue block" type="button" data-dl="' + esc(a.id) + '">Download free</button>';
-      else action = '<a class="btn btn-primary block" href="login.html?next=apps.html">Login to download</a>';
+      else action = '<a class="btn btn-primary block" href="login.html?next=' + encodeURIComponent("apps.html?app=" + a.id) + '">Login to download</a>';
       var rate = '<button class="rate-line" type="button" data-open="' + esc(a.id) + '">' + starsHTML(st ? st.avg_stars : 0) +
         "<span>" + (st && st.ratings ? Number(st.avg_stars).toFixed(1) + " · " + st.ratings + (st.ratings > 1 ? " ratings" : " rating") : "Be the first to rate") + "</span></button>";
-      return '<article class="app-card reveal"><div class="app-top">' +
+      return '<article class="app-card reveal" id="app-' + esc(a.id) + '"><div class="app-top">' +
         (icon ? '<img class="app-icon" src="' + esc(icon) + '" alt="" loading="lazy">' : '<div class="app-icon">' + init + "</div>") +
-        "<div><h3>" + esc(a.name) + "</h3><small>" + (a.version ? "Version " + esc(a.version) : "Android app") + "</small></div></div>" +
-        "<p>" + esc(a.description || "") + "</p>" + rate + '<div class="app-actions">' + action + "</div></article>";
+        "<div><h3>" + esc(a.name) + "</h3><small>" + (a.version ? "Version " + esc(a.version) : "Android app") + (dls[a.id] ? " · " + dls[a.id] + (dls[a.id] > 1 ? " downloads" : " download") : "") + "</small></div></div>" +
+        "<p>" + esc(a.description || "") + "</p>" + rate + '<div class="app-actions">' + action +
+        '<button class="share-app" type="button" data-share="' + esc(a.id) + '">' + ico("share") + "<span>Share this app</span></button></div></article>";
     }
     function draw() {
       var q = (search.value || "").toLowerCase();
       var list = all.filter(function (a) { return (a.name + " " + (a.description || "")).toLowerCase().indexOf(q) > -1; });
+      if (sortBy === "top") list.sort(function (x, y) { return ((stats[y.id] || {}).avg_stars || 0) - ((stats[x.id] || {}).avg_stars || 0); });
+      else if (sortBy === "pop") list.sort(function (x, y) { return (dls[y.id] || 0) - (dls[x.id] || 0); });
+      else if (sortBy === "az") list.sort(function (x, y) { return String(x.name).localeCompare(String(y.name)); });
       grid.innerHTML = list.length ? list.map(card).join("") : "";
       $("#appsEmpty").hidden = list.length > 0;
       initReveal();
+    }
+    function shareApp(id, btn) {
+      var a = all.filter(function (x) { return x.id === id; })[0]; if (!a) return;
+      var url = location.origin + location.pathname.replace(/[^/]*$/, "") + "apps.html?app=" + encodeURIComponent(id);
+      var data = { title: a.name + " — MRM", text: "Download " + a.name + " (free Android app) from MRM:", url: url };
+      var label = btn.querySelector("span");
+      function copied() { if (!label) return; label.textContent = "Link copied!"; setTimeout(function () { label.textContent = "Share this app"; }, 2000); }
+      function fallback() {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, function () { prompt("Copy this link:", url); });
+        else prompt("Copy this link:", url);
+      }
+      if (navigator.share) navigator.share(data).catch(function (err) { if (err && err.name !== "AbortError") fallback(); });
+      else fallback();
+    }
+    function focusShared() {
+      var id = new URLSearchParams(location.search).get("app"); if (!id) return;
+      var el = document.getElementById("app-" + id); if (!el) return;
+      el.classList.add("shared-hit");
+      setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350);
     }
     function downloadApp(id) {
       return sb.from("app_secrets").select("apk_path,external_url").eq("app_id", id).maybeSingle().then(function (r) {
@@ -343,6 +437,7 @@
           var fname = String(app.name || "app").replace(/[^\w.-]+/g, "_") + ".apk";
           return sb.storage.from(C.apkBucket || "app-apks").createSignedUrl(s.apk_path, 120, { download: fname }).then(function (x) {
             if (x.error) throw x.error;
+            sb.from("app_downloads").upsert({ app_id: id, user_id: uid }, { onConflict: "app_id,user_id", ignoreDuplicates: true }).then(function () {});
             location.href = x.data.signedUrl;
           });
         }
@@ -442,19 +537,25 @@
     grid.addEventListener("click", function (e) {
       var o = e.target.closest("[data-open]");
       if (o) { openModal(o.dataset.open); return; }
+      var sh = e.target.closest("[data-share]");
+      if (sh) { shareApp(sh.dataset.share, sh); return; }
       var b = e.target.closest("[data-dl]");
       if (!b) return;
-      var html = b.innerHTML;
-      b.disabled = true; b.textContent = "Preparing…";
-      downloadApp(b.dataset.dl).catch(function (err) {
-        alert("Could not start the download: " + (err.message || err));
-      }).then(function () { setTimeout(function () { b.disabled = false; b.innerHTML = html; }, 1500); });
+      warnFirst(function () {
+        var html = b.innerHTML;
+        b.disabled = true; b.textContent = "Preparing…";
+        downloadApp(b.dataset.dl).catch(function (err) {
+          alert("Could not start the download: " + (err.message || err));
+        }).then(function () { setTimeout(function () { b.disabled = false; b.innerHTML = html; }, 1500); });
+      });
     });
     Promise.all([
       getSession(),
       sb.from("apps").select("*").order("created_at", { ascending: false }),
-      sb.from("app_rating_stats").select("*")
+      sb.from("app_rating_stats").select("*"),
+      sb.from("app_download_counts").select("*")
     ]).then(function (res) {
+      ((res[3] && res[3].data) || []).forEach(function (d) { dls[d.app_id] = d.downloads; });
       loggedIn = !!res[0]; uid = res[0] ? res[0].user.id : null;
       var r = res[1];
       if (r.error) { $("#appsEmpty").hidden = false; $("#appsEmpty").textContent = "Could not load apps right now."; return; }
@@ -464,8 +565,10 @@
       var note = $("#loginNote");
       if (note) note.hidden = loggedIn;
       draw();
+      focusShared();
     });
     search.addEventListener("input", draw);
+    var sortEl = $("#appSort"); if (sortEl) sortEl.addEventListener("change", function () { sortBy = sortEl.value; draw(); });
   }
 
   /* ---------- about ---------- */
@@ -488,8 +591,10 @@
       wrap.innerHTML = '<form id="fbForm"><label>How do you like the website? (optional)</label><div class="star-input" id="fbStars">' +
         [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-s="' + n + '" aria-label="' + n + ' star' + (n > 1 ? "s" : "") + '">' + starSvg + "</button>"; }).join("") +
         '</div><label for="fbText">Your message</label><textarea class="field" id="fbText" maxlength="1000" required placeholder="Tell me what you like, what is confusing, or what I should add"></textarea>' +
+        '<label for="fbImg">Screenshot (optional)</label><input type="file" id="fbImg" accept="image/*">' +
         '<button class="btn btn-primary" type="submit" style="margin-top:18px">Send feedback</button><div class="msg" id="fbMsg" role="status"></div></form>';
-      var form = $("#fbForm"), msg = $("#fbMsg");
+      var form = $("#fbForm"), msg = $("#fbMsg"), fbDz = null;
+      (function mount(n) { if (window.MRM && MRM.dropzone) fbDz = MRM.dropzone($("#fbImg"), { title: "Screenshot (optional)", hint: "Tap or drop an image, up to 2 MB", maxMB: 2 }); else if (n < 30) setTimeout(function () { mount(n + 1); }, 100); })(0);
       $("#fbStars").addEventListener("click", function (e) {
         var b = e.target.closest("button"); if (!b) return;
         picked = picked === Number(b.dataset.s) ? 0 : Number(b.dataset.s);
@@ -499,7 +604,17 @@
         e.preventDefault();
         var btn = form.querySelector("button[type=submit]");
         btn.disabled = true; msg.className = "msg";
-        sb.from("feedback").insert({ site_rating: picked || null, message: $("#fbText").value.trim() }).then(function (r) {
+        var file = $("#fbImg").files[0], path = null;
+        if (file) {
+          var ex = (/\.(png|jpe?g|webp|gif)$/i.exec(file.name) || [".png"])[0].toLowerCase();
+          path = s.user.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + ex;
+          if (fbDz) fbDz.busy();
+        }
+        Promise.resolve(file ? sb.storage.from("feedback-files").upload(path, file, { contentType: file.type || "image/png" }) : { error: null }).then(function (up) {
+          if (up.error) { if (fbDz) fbDz.fail(); return { error: up.error }; }
+          if (fbDz) fbDz.done();
+          return sb.from("feedback").insert({ site_rating: picked || null, message: $("#fbText").value.trim(), image_path: path });
+        }).then(function (r) {
           if (r.error) { msg.textContent = r.error.message; msg.className = "msg err"; btn.disabled = false; return; }
           wrap.innerHTML = '<div class="note" style="margin-top:0">Thank you! Your feedback was sent.</div>';
         });
@@ -528,7 +643,7 @@
 
     if (!sb) { show("Backend is not connected yet. Add your Supabase keys in config.js (see README).", false); return; }
 
-    var m = /^[a-z-]+\.html$/.exec(new URLSearchParams(location.search).get("next") || "");
+    var m = /^[a-z-]+\.html(\?app=[\w-]{1,64})?$/.exec(new URLSearchParams(location.search).get("next") || "");
     var next = m ? m[0] : "";
     function goAfter() {
       sb.rpc("is_admin").then(function (r) {
@@ -568,6 +683,13 @@
 
     getSession().then(function (s) { if (s) goAfter(); });
 
+    $("#forgotBtn").addEventListener("click", function () {
+      var em = lform.email.value.trim();
+      if (!em) { show("Type your email above first, then tap Forgot password.", false); lform.email.focus(); return; }
+      sb.auth.resetPasswordForEmail(em, { redirectTo: new URL("reset.html", location.href).href }).then(function (r) {
+        if (r.error) show(r.error.message, false); else show("If that email has an account, a reset link is on its way.", true);
+      });
+    });
     lform.addEventListener("submit", function (e) {
       e.preventDefault();
       var btn = lform.querySelector("button[type=submit]");
@@ -621,6 +743,82 @@
     setSide(new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin");
   }
 
+  /* ---------- reset password page ---------- */
+  function initReset() {
+    var box = $("#vBox");
+    function form() {
+      box.innerHTML = '<div class="v-ic ok">' + ico("check") + '</div><h1>New password</h1><p>Choose a new password for your account.</p>' +
+        '<form id="rpForm"><input class="field" type="password" name="pw" minlength="6" required placeholder="New password (6+ characters)" autocomplete="new-password">' +
+        '<button class="btn btn-primary block" type="submit" style="margin-top:14px">Save password</button><div class="msg" id="rpMsg" role="status"></div></form>';
+      $("#rpForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        sb.auth.updateUser({ password: e.target.pw.value }).then(function (r) {
+          var m = $("#rpMsg");
+          if (r.error) { m.textContent = r.error.message; m.className = "msg err"; return; }
+          box.innerHTML = '<div class="v-ic ok">' + ico("check") + '</div><h1>Password updated</h1><p>You are signed in.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="apps.html">Browse apps</a></div>';
+        });
+      });
+    }
+    function bad() { box.innerHTML = '<div class="v-ic bad">!</div><h1>Link expired</h1><p>Request a new reset link from the login page.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="login.html">Back to login</a></div>'; }
+    if (!sb) { bad(); return; }
+    var done = false;
+    sb.auth.onAuthStateChange(function (ev) { if (ev === "PASSWORD_RECOVERY" && !done) { done = true; form(); } });
+    setTimeout(function () { if (!done) getSession().then(function (s) { if (s && !done) { done = true; form(); } else if (!done) bad(); }); }, 1500);
+  }
+
+  /* ---------- report a problem ---------- */
+  function initReport() {
+    var wrap = $("#rpWrap");
+    if (!sb) { wrap.innerHTML = '<div class="empty">Reports open once the database is connected.</div>'; return; }
+    getSession().then(function (s) {
+      if (!s) {
+        wrap.innerHTML = '<div class="note" style="margin-top:0">Please log in with your verified email to report a problem. This keeps spam away.</div><div class="btn-row"><a class="btn btn-primary" href="login.html?next=report.html">Login to report</a></div>';
+        return;
+      }
+      wrap.innerHTML = '<form id="rpForm"><label for="rpCat">What kind of problem?</label><select class="field" id="rpCat">' +
+        '<option value="bug">Something on the website is broken</option><option value="login">Login or account problem</option><option value="download">App download problem</option><option value="other">Something else</option></select>' +
+        '<label for="rpText">Describe what happened</label><textarea class="field" id="rpText" maxlength="1500" minlength="5" required placeholder="Which page, what you tapped, and what went wrong"></textarea>' +
+        '<label for="rpImg">Screenshot (optional)</label><input type="file" id="rpImg" accept="image/*">' +
+        '<button class="btn btn-primary" type="submit" style="margin-top:18px">Send report</button><div class="msg" id="rpMsg" role="status"></div></form>';
+      var form = $("#rpForm"), msg = $("#rpMsg"), dz = null;
+      (function mount(n) { if (window.MRM && MRM.dropzone) dz = MRM.dropzone($("#rpImg"), { title: "Screenshot (optional)", hint: "Tap or drop an image, up to 2 MB", maxMB: 2 }); else if (n < 30) setTimeout(function () { mount(n + 1); }, 100); })(0);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = form.querySelector("button[type=submit]"); btn.disabled = true; msg.className = "msg";
+        var file = $("#rpImg").files[0], path = null;
+        if (file) {
+          var ex = (/\.(png|jpe?g|webp|gif)$/i.exec(file.name) || [".png"])[0].toLowerCase();
+          path = s.user.id + "/r-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + ex;
+          if (dz) dz.busy();
+        }
+        Promise.resolve(file ? sb.storage.from("feedback-files").upload(path, file, { contentType: file.type || "image/png" }) : { error: null }).then(function (up) {
+          if (up.error) { if (dz) dz.fail(); return { error: up.error }; }
+          if (dz) dz.done();
+          var from = ""; try { from = new URL(document.referrer).pathname.split("/").pop() || ""; } catch (er) {}
+          return sb.from("reports").insert({ category: $("#rpCat").value, message: $("#rpText").value.trim(), image_path: path, page: from || null });
+        }).then(function (r) {
+          if (r.error) { msg.textContent = r.error.message; msg.className = "msg err"; btn.disabled = false; return; }
+          wrap.innerHTML = '<div class="note" style="margin-top:0">Thank you! Your report was sent. It will be checked and fixed.</div>';
+        });
+      });
+    });
+  }
+
+  /* ---------- notice banner (posted from the admin panel) ---------- */
+  function initNotices() {
+    if (!sb || document.body.dataset.page === "admin" || document.body.dataset.page === "login") return;
+    sb.from("notices").select("id,title,body,urgent,created_at").eq("active", true).order("urgent", { ascending: false }).order("created_at", { ascending: false }).limit(1).then(function (r) {
+      var n = r && r.data && r.data[0]; if (!n) return;
+      var key = "mrm-notice-" + n.id;
+      try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+      var bar = document.createElement("div");
+      bar.className = "notice-bar" + (n.urgent ? " urgent" : ""); bar.setAttribute("role", "status");
+      bar.innerHTML = "<div><b>" + (n.urgent ? "Important: " : "") + esc(n.title) + "</b>" + (n.body ? "<span>" + esc(n.body) + "</span>" : "") + '</div><button type="button" aria-label="Dismiss">×</button>';
+      bar.querySelector("button").addEventListener("click", function () { try { sessionStorage.setItem(key, "1"); } catch (e) {} bar.remove(); });
+      document.body.appendChild(bar);
+    });
+  }
+
   /* ---------- email confirmed page ---------- */
   function initVerified() {
     var box = $("#vBox");
@@ -641,7 +839,7 @@
   /* ---------- shared with admin.js / portfolio.js ---------- */
   window.MRM = {
     C: C, sb: sb, configured: configured, $: $, $$: $$, esc: esc, safeUrl: safeUrl, ico: ico, logo: logo,
-    starsHTML: starsHTML, getSettings: getSettings, getSession: getSession, initReveal: initReveal, track: track
+    starsHTML: starsHTML, vtick: vtick, getSettings: getSettings, getSession: getSession, initReveal: initReveal, track: track
   };
 
   /* ---------- boot ---------- */
@@ -657,9 +855,13 @@
   if (page === "home") initHero();
   if (page === "edit" || page === "dev") getSettings().then(function (s) { renderContacts(page, s); });
   if (page === "verified") initVerified();
+  if (page === "reset") initReset();
+  initNotices();
   if (page === "about") getSettings().then(initAbout);
   initSession();
   if (page === "apps") initApps();
   if (page === "feedback") initFeedback();
+  if (page === "report") initReport();
+  initExtras();
   if (page === "login") initLogin();
 })();
