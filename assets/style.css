@@ -701,3 +701,10 @@ body.pw-lock{overflow:hidden}
 .dl-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .dl-act .btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
 .dl-act .linkbtn{padding:10px 14px}
+
+/* app share */
+.share-app{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid rgba(216,180,254,.28);background:rgba(255,255,255,.05);color:#e9defa;font:inherit;font-size:.88rem;cursor:pointer;transition:background .2s,border-color .2s}
+.share-app:hover{background:rgba(168,85,247,.18);border-color:rgba(216,180,254,.5)}
+.share-app svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app-card.shared-hit{border-color:rgba(216,180,254,.8);box-shadow:0 0 0 3px rgba(168,85,247,.35),0 18px 60px rgba(124,58,237,.5);animation:sharedPulse 1.6s ease 2}
+@keyframes sharedPulse{50%{box-shadow:0 0 0 8px rgba(168,85,247,.15),0 18px 60px rgba(124,58,237,.6)}}
