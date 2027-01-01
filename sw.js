@@ -1,6 +1,6 @@
 /* MRM service worker: makes the site installable and usable offline.
    Bump CACHE when you change files so visitors get the new version. */
-var CACHE = "mrm-v13";
+var CACHE = "mrm-v14";
 var CORE = [
   "./", "index.html", "video-editing.html", "development.html", "apps.html", "about.html",
   "terms.html", "privacy.html", "login.html", "admin.html", "feedback.html",
@@ -32,7 +32,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; // never touch Supabase / CDN requests
   e.respondWith(
-    fetch(req).then(function (res) {
+    fetch(new Request(req, { cache: "no-cache" })).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return res;
