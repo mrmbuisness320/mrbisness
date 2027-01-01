@@ -6,4 +6,4 @@ Disallow: /reset.html
 Disallow: /verified.html
 Disallow: /report.html
 
-Sitemap: https://YOUR-NAME.github.io/YOUR-REPO/sitemap.xml
+Sitemap: https://mrmbuisness320.github.io/mrbisness/sitemap.xml
